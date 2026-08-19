@@ -1,5 +1,3 @@
-
-
 #' Title
 #'
 #' @param x The matrix for processing. Notably, the pairwise distance is calculated among columns.

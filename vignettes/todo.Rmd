@@ -1,0 +1,8 @@
+---
+title: "TODO"
+output: html_document
+---
+
+## TODO
+
+-   test snp_bigCorPar2 and snp_bigCorPar whether they generate the same results
