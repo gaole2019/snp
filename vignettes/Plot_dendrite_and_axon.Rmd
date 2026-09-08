@@ -1,0 +1,40 @@
+---
+title: "Plot dendrite and axon"
+output: html_document
+editor_options: 
+  chunk_output_type: inline
+---
+
+## Plot dendrite and axon of a single neuron
+
+```{r}
+library(rgl)
+library(nat)
+
+open3d()
+plot3d(x = snp::demo_neuron_axon, col = "blue", WithNodes = F)
+plot3d(x = snp::demo_neuron_dendrite, col = "red", WithNodes = F)
+shade3d(snp::demo_mesh, alpha = 0.1, color = "white")
+
+rglwidget()
+```
+
+## Plot dendrite
+
+```{r}
+open3d()
+#plot3d(x = snp::demo_neuron_axon, col = "blue", WithNodes = F)
+plot3d(x = snp::demo_neuron_dendrite, col = "red", WithNodes = F)
+#rgl::shade3d(snp::demo_mesh, alpha = 0.1, color = "white")
+
+rglwidget()
+```
+
+## Quantify morphological features of the dendrite
+
+```{r}
+dendrite_feature <-
+  snp::snp_calculate_dendrite_feature(neuronlist = as.neuronlist(snp::demo_neuron_dendrite))
+
+t(dendrite_feature)
+```
