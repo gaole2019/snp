@@ -9,7 +9,7 @@ snp_simplifyNeuron(neuron, k)
 \arguments{
 \item{neuron}{A neuron read by nat::read.neuron}
 
-\item{k}{Number of points to sample, k>=1}
+\item{k}{Number of nodes to keep, k >= 2. The first node is root node.}
 }
 \value{
 neuron_new

@@ -1,0 +1,127 @@
+---
+title: "Calculate axon lengths in targets"
+output: html_document
+---
+
+## SampleID XXX
+
+For each single neuron, calculate axon lengths in target regions.
+
+```{r, eval=FALSE}
+knitr::opts_knit$set(root.dir = "~/Documents/fmost/XXX/tracing/")
+```
+
+```{r, eval=FALSE}
+
+library(nat)
+
+# Read Allen annotation NRRD file ----
+allen_annotation <- 
+  read.nrrd("/run/user/1000/gvfs/smb-share:server=nas01.local,share=share_fmost/allenccf/annotation_10_2017.nrrd",
+            ReadByteAsRaw = FALSE)
+allen_resolution <- 10 # um
+
+# brain structures in allen_annotation ----
+BasicStructureID <- 
+  read.table("/run/user/1000/gvfs/smb-share:server=nas01.local,share=share_fmost/allenccf/BasicStructureID.txt")
+BasicStructureID <- BasicStructureID$V1
+
+NumBasicStructure <- length(BasicStructureID)
+
+```
+
+```{r, eval=FALSE}
+# axon projections to left (ipsi-lateral) hemisphere ----
+# Note that neurons in right hemisphere were flipped to left side.
+allen_annotation_left <- allen_annotation
+allen_annotation_left[,,571:1140] = 0
+
+matrix_proj_left <- 
+  snp::snp_calculateProjections(
+    PathOfNeuron = info_neuron$swc_path_ccf,
+    FlagFlip = FALSE, 
+    Annotation = allen_annotation_left,
+    StructureIDOfTargets = BasicStructureID,
+    Resolution = 10, 
+    NumOfCores = 10, OptionMetric = "LengthOfAxon")
+
+rownames(matrix_proj_left) <- info_neuron$NeuronID
+
+# projection to right (contra-lateral) hemisphere ----
+matrix_proj_right <- 
+  snp::snp_calculateProjections(
+    PathOfNeuron = info_neuron$swc_path_ccf, 
+    FlagFlip = TRUE, # flip neurons from left side to the right side
+    Annotation = allen_annotation_left, 
+    StructureIDOfTargets = BasicStructureID,
+    Resolution = 10, 
+    NumOfCores = 10, 
+    OptionMetric = "LengthOfAxon")
+
+rownames(matrix_proj_right) <- info_neuron$NeuronID
+```
+
+```{r, eval=FALSE}
+
+# axon projections for all structures ----
+NumStructureFull <- nrow(snp::shared_allen_anno)
+sorted_structureID <- 
+  snp::shared_allen_anno$CurrentID[order(snp::shared_allen_anno$Level, decreasing = TRUE)]
+
+## initialization ----
+matrix_proj_left_full <- 
+  matrix(data = 0, nrow = NumNeuron, ncol = NumStructureFull, 
+         dimnames = list(info_neuron$NeuronID, paste0("l_", sorted_structureID)))
+
+matrix_proj_right_full <- 
+  matrix(data = 0, nrow = NumNeuron, ncol = NumStructureFull,
+         dimnames = list(info_neuron$NeuronID, paste0("r_", sorted_structureID)))
+
+for(iStructure in 1:NumBasicStructure) {
+    matrix_proj_left_full[,which(sorted_structureID == BasicStructureID[iStructure])] <- 
+      matrix_proj_left[,iStructure]
+    matrix_proj_right_full[,which(sorted_structureID == BasicStructureID[iStructure])] <- 
+      matrix_proj_right[,iStructure]
+}
+
+## propagate from structures at the lowest level to the highest level ----
+for(iStructure in 1:NumStructureFull) {
+  currentID <- sorted_structureID[iStructure]
+  index <- which(snp::shared_allen_anno$ParentID == currentID)
+  numChild <- length(index)
+  if(numChild == 0)
+    next
+  else {
+    tmp_matrix_proj_left <- matrix(data = 0, nrow = NumNeuron, ncol = 1)
+    tmp_matrix_proj_right <- matrix(data = 0, nrow = NumNeuron, ncol = 1)
+    
+    for(iChild in index) {
+      tmp_matrix_proj_left <- tmp_matrix_proj_left + 
+        matrix_proj_left_full[, which(sorted_structureID == snp::shared_allen_anno$CurrentID[iChild])]
+      
+      tmp_matrix_proj_right <- tmp_matrix_proj_right + 
+        matrix_proj_right_full[, which(sorted_structureID == snp::shared_allen_anno$CurrentID[iChild])]
+    }
+    matrix_proj_left_full[,which(sorted_structureID == currentID)] <- 
+      matrix_proj_left_full[,which(sorted_structureID == currentID)] + tmp_matrix_proj_left
+    
+    matrix_proj_right_full[,which(sorted_structureID == currentID)] <- 
+      matrix_proj_right_full[,which(sorted_structureID == currentID)] + tmp_matrix_proj_right
+  }
+}
+
+```
+
+```{r, eval=FALSE}
+getwd()
+```
+
+## Combine axon projections in the left and right hemispheres
+
+```{r, eval=FALSE}
+df_proj_both_full <- 
+  cbind(matrix_proj_left_full, matrix_proj_right_full)
+
+write.csv(x = df_proj_both_full, 
+          file = "./df_proj_both_full.csv")
+```

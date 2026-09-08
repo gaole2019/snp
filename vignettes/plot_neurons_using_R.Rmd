@@ -1,18 +1,90 @@
 ---
 title: "Plot neurons using R"
 output: html_document
+editor_options: 
+  chunk_output_type: inline
 ---
 
 Below is a demo. You have to install relevant R packages, such as nat.
 
-```{r eval=FALSE, include=TRUE}
+```{r}
 library(nat)
-
-mesh <- rgl::readOBJ(con = "XXX.obj")
-
-neuron <- nat::read.neuron("XXX.swc")
+#mesh <- rgl::readOBJ(con = "XXX.obj")
+#neuron <- nat::read.neuron("XXX.swc")
 
 open3d()
-plot3d(neuron, soma = 10)
-shade3d(mesh, alpha = 0.1, color = "white")
+plot3d(snp::demo_neuron_neurite, soma = 10)
+shade3d(snp::demo_mesh, alpha = 0.1, color = "white")
+rglwidget()
+
+```
+
+## Simplify neurite
+
+```{r}
+demo_neuron_simplified_k2 <- 
+  snp::snp_simplifyNeuron(neuron = snp::demo_neuron_neurite, k = 2)
+
+demo_neuron_simplified_k5 <- 
+  snp::snp_simplifyNeuron(neuron = snp::demo_neuron_neurite, k = 5)
+
+demo_neuron_simplified_k10 <- 
+  snp::snp_simplifyNeuron(neuron = snp::demo_neuron_neurite, k = 10)
+```
+
+```{r}
+rgl::open3d()
+rgl::plot3d(x = demo_neuron_simplified_k2)
+rgl::shade3d(snp::demo_mesh, alpha = 0.1, color = "white")
+rgl::rglwidget()
+
+```
+
+```{r}
+rgl::open3d()
+rgl::plot3d(x = demo_neuron_simplified_k5)
+rgl::shade3d(snp::demo_mesh, alpha = 0.1, color = "white")
+
+rgl::rglwidget()
+```
+
+```{r}
+rgl::open3d()
+rgl::plot3d(x = demo_neuron_simplified_k10)
+rgl::shade3d(snp::demo_mesh, alpha = 0.1, color = "white")
+
+rgl::rglwidget()
+```
+
+## Plot dendrite and axon of a single neuron
+
+```{r}
+open3d()
+plot3d(x = snp::demo_neuron_axon, col = "blue", WithNodes = F)
+plot3d(x = snp::demo_neuron_dendrite, col = "red", WithNodes = F)
+rgl::shade3d(snp::demo_mesh, alpha = 0.1, color = "white")
+
+rgl::rglwidget()
+```
+
+## Plot dendrite
+
+```{r}
+library(rgl)
+library(nat)
+open3d()
+#plot3d(x = snp::demo_neuron_axon, col = "blue", WithNodes = F)
+plot3d(x = snp::demo_neuron_dendrite, col = "red", WithNodes = F)
+#rgl::shade3d(snp::demo_mesh, alpha = 0.1, color = "white")
+
+rgl::rglwidget()
+```
+
+## Quantify morphological features of the dendrite
+
+```{r}
+dendrite_feature <-
+  snp::snp_calculate_dendrite_feature(neuronlist = as.neuronlist(snp::demo_neuron_dendrite))
+
+t(dendrite_feature)
 ```

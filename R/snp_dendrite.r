@@ -13,6 +13,8 @@ snp_calculate_dendrite_feature <-
     library(geometry)
     library(igraph)
 
+    stopifnot(class(neuronlist)[1] == "neuronlist")
+
     l <- lapply(neuronlist, calculate)
     d <- do.call(rbind, l)
     }
@@ -77,7 +79,7 @@ cal_volume <-
 
 cal_PCA_length <-
   function(tmpD) {
-    pr <- prcomp(x = neuron$d, center = TRUE, scale. = FALSE)
+    pr <- prcomp(x = tmpD, center = TRUE, scale. = FALSE)
 
     Length_PC1 <- quantile(pr$x[,1], 1) - quantile(pr$x[,1], 0)
     Length_PC2 <- quantile(pr$x[,2], 1) - quantile(pr$x[,2], 0)

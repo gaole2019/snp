@@ -50,13 +50,16 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="articles/Align_neuron_morphology.html">Align two neurons (todo)</a>
+    </li>
+    <li>
+      <a href="articles/Calculate_axon_lengths_in_targets.html">Calculate axon lengths in targets</a>
+    </li>
+    <li>
       <a href="articles/Export_results_from_FNT.html">Export results from fnt-tracer</a>
     </li>
     <li>
       <a href="articles/Plot_neurons_using_R.html">Plot neurons using R</a>
-    </li>
-    <li>
-      <a href="articles/todo.html">TODO</a>
     </li>
     <li>
       <a href="articles/Use_ITK-SNAP.html">Use ITK-SNAP</a>
@@ -76,44 +79,10 @@
 
       </header><div class="row">
   <div class="contents col-md-9">
-<div class="section level1">
-<div class="page-header"><h1 id="snp包介绍">snp包介绍<a class="anchor" aria-label="anchor" href="#snp%E5%8C%85%E4%BB%8B%E7%BB%8D"></a>
-</h1></div>
 <div class="section level2">
-<h2 id="单神经元形态预处理">单神经元形态预处理<a class="anchor" aria-label="anchor" href="#%E5%8D%95%E7%A5%9E%E7%BB%8F%E5%85%83%E5%BD%A2%E6%80%81%E9%A2%84%E5%A4%84%E7%90%86"></a>
-</h2>
-<ul>
-<li>简化神经元形态 <code>snp_simplifyNeuron</code>
-</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="单神经元形态数据计算">单神经元形态数据计算<a class="anchor" aria-label="anchor" href="#%E5%8D%95%E7%A5%9E%E7%BB%8F%E5%85%83%E5%BD%A2%E6%80%81%E6%95%B0%E6%8D%AE%E8%AE%A1%E7%AE%97"></a>
-</h2>
-<ul>
-<li>
-<p>神经元与神经元之间</p>
-<ul>
-<li><p>计算两个神经元之间的coverage factor <code>snp_cal_coveragefactor</code></p></li>
-<li><p>计算两个神经元形态的对应关系，基于拓扑结果和物理距离 <code>snp_align_neurons</code></p></li>
-</ul>
-</li>
-<li>
-<p>单个神经元</p>
-<ul>
-<li><p>轴突：在各靶区的长度和节点数目 <code>snp_calculateProjections</code></p></li>
-<li><p>树突：计算形态学特征 <code>snp_calculate_dendrite_feature</code></p></li>
-<li><p>分支：计算分支的等级 <code>snp_cal_segment_order</code></p></li>
-<li><p>分支点：计算分支的角度 <code>snp_cal_bifurcation_angle</code></p></li>
-</ul>
-</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="安装">安装<a class="anchor" aria-label="anchor" href="#%E5%AE%89%E8%A3%85"></a>
+<h2 id="snp-package">snp package<a class="anchor" aria-label="anchor" href="#snp-package"></a>
 </h2>
 <p>devtools::install_github(“gaole2019/snp”)</p>
-</div>
 </div>
   </div>
 

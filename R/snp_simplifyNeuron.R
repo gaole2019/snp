@@ -1,7 +1,7 @@
 #' Simplify the morphology of a neuron using farthest point sampling
 #'
 #' @param neuron A neuron read by nat::read.neuron
-#' @param k Number of points to sample, k>=1
+#' @param k Number of nodes to keep, k >= 2. The first node is root node.
 #'
 #' @returns neuron_new
 #' @export
@@ -9,6 +9,8 @@
 #' @examples
 snp_simplifyNeuron <- function(neuron,k) {
   library(rdist)
+
+  stopifnot(k>=2)
 
   fps <- rdist::farthest_point_sampling(
     mat = neuron$d[,c("X", "Y", "Z")],

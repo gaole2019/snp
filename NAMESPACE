@@ -2,7 +2,6 @@
 
 export(snp_align_neurons)
 export(snp_bigcorPar)
-export(snp_bigcorPar2)
 export(snp_cal_bifurcation_angle)
 export(snp_cal_coveragefactor)
 export(snp_cal_segment_order)

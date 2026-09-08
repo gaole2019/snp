@@ -1,5 +1,7 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>/404.html</loc></url>
+<url><loc>/articles/Align_neuron_morphology.html</loc></url>
+<url><loc>/articles/Calculate_axon_lengths_in_targets.html</loc></url>
 <url><loc>/articles/Export_results_from_FNT.html</loc></url>
 <url><loc>/articles/index.html</loc></url>
 <url><loc>/articles/introduction.html</loc></url>
@@ -10,6 +12,11 @@
 <url><loc>/authors.html</loc></url>
 <url><loc>/index.html</loc></url>
 <url><loc>/readme.html</loc></url>
+<url><loc>/reference/demo_mesh.html</loc></url>
+<url><loc>/reference/demo_neuron.html</loc></url>
+<url><loc>/reference/demo_neuron_axon.html</loc></url>
+<url><loc>/reference/demo_neuron_dendrite.html</loc></url>
+<url><loc>/reference/demo_neuron_neurite.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
 <url><loc>/reference/shared_allen_anno.html</loc></url>
 <url><loc>/reference/snp_align_neurons.html</loc></url>

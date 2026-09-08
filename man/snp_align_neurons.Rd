@@ -24,4 +24,6 @@ open3d()
 plot3d(nl_neuron1, color = "red", WithText = T)
 plot3d(nl_neuron2, color = "blue", WithText = T)
 
+
+
 }

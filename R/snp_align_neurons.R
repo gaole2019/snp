@@ -18,8 +18,13 @@
 #' plot3d(nl_neuron1, color = "red", WithText = T)
 #' plot3d(nl_neuron2, color = "blue", WithText = T)
 #'
+#'
+#'
 snp_align_neurons <-
   function(nl_neuron1, nl_neuron2) {
+    #nl_neuron1 = n1
+    #nl_neuron2 = n2
+
     n1_segment_num <- nl_neuron1$NumSegs
     n2_segment_num <- nl_neuron2$NumSegs
 
@@ -56,19 +61,20 @@ snp_align_neurons <-
     matrix_weight <- matrix(nrow = n1_segment_num, ncol = n2_segment_num)
     matrix_alignment <- matrix(nrow = n1_segment_num, ncol = n2_segment_num)
 
+    #iSeg <- 5
+    #jSeg <- 11
+
     for (iSeg in n1_segment_num:1) {
       for (jSeg in n2_segment_num:1) {
-        print(paste0(iSeg, "-", jSeg))
+        #print(paste0(iSeg, "-", jSeg))
         index_node_seg_n1 <- nl_neuron1$SegList[[iSeg]]
         index_node_seg_n2 <- nl_neuron2$SegList[[jSeg]]
 
         coord_seg_n1 <- nl_neuron1$d[index_node_seg_n1, c("X","Y","Z")]
         coord_seg_n2 <- nl_neuron2$d[index_node_seg_n2, c("X","Y","Z")]
 
-
         distance_between_two_segments <-
           func_cal_distance(coord_seg_n1, coord_seg_n2)
-
 
         if (length(list_n1_num_child[[iSeg]]) == 0 &
             length(list_n2_num_child[[jSeg]]) == 0) {
@@ -176,8 +182,9 @@ snp_align_neurons <-
                                  condition3_tmp_align1,
                                  condition3_tmp_align2))
 
-          final_weight <- min(df_result$weight)
-          final_align <- df_result$align[which(df_result$weight == min(df_result$weight))]#[1]
+          # todo > 1 results
+          final_weight <- min(df_result$weight)[1]
+          final_align <- df_result$align[which(df_result$weight == min(df_result$weight))][1]
 
           matrix_weight[iSeg, jSeg] <- distance_between_two_segments + final_weight
           matrix_alignment[iSeg, jSeg] <- paste0(iSeg, "-", jSeg, ";", final_align)
@@ -193,6 +200,9 @@ snp_align_neurons <-
 # calculate distance (minimal value of all possible pairs of nodes) between two segments ----
 func_cal_distance <-
   function(tmp_coord_seg_n1, tmp_coord_seg_n2) {
+
+    #tmp_coord_seg_n1 <- coord_seg_n1
+    #tmp_coord_seg_n2 <- coord_seg_n2
 
     length_seg_n1 <-
       sum(sqrt(rowSums(tmp_coord_seg_n1[2:nrow(tmp_coord_seg_n1),] -
@@ -210,8 +220,17 @@ func_cal_distance <-
     dis_valid <-
       dis_all[1:nrow(tmp_coord_seg_n1),
               nrow(tmp_coord_seg_n1) + (1:nrow(tmp_coord_seg_n2))]
+
+    #t12 <- apply(X = dis_valid, MARGIN = 1, FUN = function(x) min(x))
+    #t21 <- apply(X = dis_valid, MARGIN = 2, FUN = function(x) min(x))
+
+    n1_to_n2 <- max(apply(X = dis_valid, MARGIN = 1, FUN = function(x) min(x)))
+    n2_to_n1 <- max(apply(X = dis_valid, MARGIN = 2, FUN = function(x) min(x)))
+
     #return(mean(dis_valid) * mean(c(length_seg_n1, length_seg_n2)))
-    return(mean(dis_valid))
+    #return(mean(dis_valid))
+    #return(min(dis_valid))
+    return((n1_to_n2 + n2_to_n1)/2)
   }
 
 

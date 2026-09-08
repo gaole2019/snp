@@ -1,0 +1,90 @@
+---
+title: "Align two neurons (todo)"
+output: html_document
+---
+
+## Prepare two neurons
+
+```{r}
+demo_neuron_simplified_k5 <- 
+  snp::snp_simplifyNeuron(neuron = snp::demo_neuron_neurite, k = 5)
+
+demo_neuron_simplified_k10 <- 
+  snp::snp_simplifyNeuron(neuron = snp::demo_neuron_neurite, k = 10)
+
+n1 <- demo_neuron_simplified_k5
+
+n2 <- demo_neuron_simplified_k10
+n2$d$X <- n2$d$X + 100
+n2$d$Y <- n2$d$Y + 100
+n2$d$Z <- n2$d$Z + 0
+```
+
+## Plot n1 and label each segment
+
+```{r}
+n1_segment_coord <-
+  lapply(X = n1$SegList, FUN = function(x) {colMeans(n1$d[x, c("X","Y","Z")])})
+```
+
+```{r}
+rgl::open3d()
+
+for (iSeg in 1:n1$NumSegs) {
+  rgl::text3d(x = n1_segment_coord[[iSeg]], texts = iSeg)
+}
+
+rgl::plot3d(x = n1)
+rgl::rglwidget()
+```
+
+## Plot n2 and label each segment
+
+```{r}
+n2_segment_coord <-
+  lapply(X = n2$SegList, FUN = function(x) {colMeans(n2$d[x, c("X","Y","Z")])})
+```
+
+```{r}
+rgl::open3d()
+
+for (iSeg in 1:n2$NumSegs) {
+  rgl::text3d(x = n2_segment_coord[[iSeg]], texts = iSeg)
+}
+
+rgl::plot3d(x = n2)
+rgl::rglwidget()
+```
+
+## Plot two neurons together
+
+```{r}
+rgl::open3d()
+rgl::plot3d(x = n1, col = "red", WithNodes= T)
+
+for (iSeg in 1:n1$NumSegs) {
+  rgl::text3d(x = n1_segment_coord[[iSeg]], texts = iSeg, col = "red")
+}
+
+rgl::plot3d(x = n2, col = "blue", WithNodes= T)
+
+for (iSeg in 1:n2$NumSegs) {
+  rgl::text3d(x = n2_segment_coord[[iSeg]], texts = iSeg, col = "blue")
+}
+
+rgl::rglwidget()
+```
+
+## Align two neurons
+
+```{r}
+align <- snp::snp_align_neurons(nl_neuron1 = n1, nl_neuron2 = n2)
+
+align$alignment[1,1]
+align$weight[1,1]
+```
+
+```{r}
+
+
+```
