@@ -6,7 +6,7 @@
 #' @export
 #'
 #' @examples
-snp_calculate_feature_of_annotated_dendrites3 <-
+snp_calculate_feature_of_annotated_dendrites <-
   function(neuronlist) {
     l <- lapply(neuronlist, dendrite_calculate)
     d <- do.call(rbind, l)
