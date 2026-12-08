@@ -8,11 +8,11 @@
 #' @examples
 snp_calculate_feature_of_annotated_dendrites3 <-
   function(neuronlist) {
-    l <- lapply(neuronlist, calculate)
+    l <- lapply(neuronlist, dendrite_calculate)
     d <- do.call(rbind, l)
   }
 
-calculate <-
+dendrite_calculate <-
   function(neuron) {
 
     # apical dendrite arbor ----
