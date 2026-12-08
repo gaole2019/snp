@@ -354,7 +354,7 @@ calculate <-
       apical.Density = apical_density,
 
       # whole dendrite ----
-      whole.Length = whole_length ,
+      whole.Length = whole_length,
       whole.NumOfNeurites = whole_numOfNeurites,
       whole.NumOfSegments = whole_numOfSegments,
       whole.NumOfBranchPoints = whole_branchpoints,
