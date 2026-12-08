@@ -228,6 +228,32 @@ calculate <-
     }
 
 
+    # apical dendrite ----
+    apical_dendrite <- nat::as.neuron(neuron$d[which(neuron$d$Label %in% c(1, 20, 30, 40)),])
+
+    apical_length <- cal_total_cable(apical_dendrite)
+    apical_numOfNeurites <- cal_NumberOfNeurites(apical_dendrite)
+    apical_numOfSegments <- apical_dendrite$NumSegs
+    apical_branchpoints <- length(apical_dendrite$BranchPoints)
+    apical_endpoints <- length(apical_dendrite$EndPoints)
+    apical_totalLength <- cal_total_cable(apical_dendrite)
+    apical_meanSegmentLength <- apical_totalLength / apical_numOfSegments
+    apical_nodeToSomaMaxEucDist <- cal_root_EucDist(apical_dendrite, "max")
+    apical_nodeToSomaMeanEucDist <- cal_root_EucDist(apical_dendrite, "mean")
+    apical_nodeToSomaMaxPathDist <- cal_root_PathDist(apical_dendrite, "max")
+    apical_nodeToSomaMeanPathDist <- cal_root_PathDist(apical_dendrite, "mean")
+    # terminal_branch_length = cal_terminal_branch_length(neuron),
+    #apical_tortuosity <- cal_tortuosity(apical_dendrite)
+    # Mean_PA_Degree = as.numeric(Mean_PartitionAsymmetry_Degree),
+    # Mean_PA_Length = as.numeric(Mean_PartitionAsymmetry_Length),
+    # Ratio_AsymmetryBranch= cal_Ratio_AsymmetryBranch(neuron),
+    # Mean_BifurAngle = cal_BifurAngles(neuron, "mean"),
+    apical_volume <- cal_volume(apical_dendrite)
+    apical_density <- apical_totalLength / apical_volume
+
+
+
+
     # basal dendrite ----
     basal_dendrite <- nat::as.neuron(neuron$d[which(neuron$d$Label %in% c(1, 50)),])
 
@@ -312,6 +338,20 @@ calculate <-
       basal.Volume = basal_volume,
       basal.Density = basal_density,
 
+      # apical dendrite ----
+      apical.Length = apical_length ,
+      apical.NumOfNeurites = apical_numOfNeurites,
+      apical.NumOfSegments = apical_numOfSegments,
+      apical.NumOfBranchPoints = apical_branchpoints,
+      apical.NumOfEndPoints = apical_endpoints,
+      apical.TotalLength = apical_totalLength,
+      apical.MeanSegmentLength = apical_meanSegmentLength,
+      apical.NodeToSomaMaxEucDist = apical_nodeToSomaMaxEucDist,
+      apical.NodeToSomaMeanEucDist = apical_nodeToSomaMeanEucDist,
+      apical.NodeToSomaMaxPathDist = apical_nodeToSomaMaxPathDist,
+      apical.NodeToSomaMeanPathDist = apical_nodeToSomaMeanPathDist,
+      apical.Volume = apical_volume,
+      apical.Density = apical_density,
 
       # whole dendrite ----
       whole.Length = whole_length ,
