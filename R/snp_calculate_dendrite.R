@@ -11,8 +11,7 @@
 #' tmpD <- neuron$d[,3:5]
 #' open3d()
 #' plot3d(neuron, WithText = T)
-#'
-snp_calculate_feature_of_annotated_dendrites <-
+snp_calculate_feature_of_annotated_dendrites2 <-
   function(neuronlist) {
     l <- lapply(neuronlist, calculate)
     d <- do.call(rbind, l)
