@@ -1,4 +1,4 @@
-#' Calculate morphological features of annotated dendrites
+#' Title
 #'
 #' @param neuronlist
 #'
@@ -6,12 +6,7 @@
 #' @export
 #'
 #' @examples
-#' neuron <-
-#'   read.neuron("~/Documents/YanLab/Task_Local/LocalMorphology/Dendrite/194780/swc_allen_dendrite_apical_annot/077.swc")
-#' tmpD <- neuron$d[,3:5]
-#' open3d()
-#' plot3d(neuron, WithText = T)
-snp_calculate_feature_of_annotated_dendrites2 <-
+snp_calculate_feature_of_annotated_dendrites3 <-
   function(neuronlist) {
     l <- lapply(neuronlist, calculate)
     d <- do.call(rbind, l)
@@ -405,12 +400,12 @@ cal_root_PathDist <-
     if(option == "mean") return(mean(PathDist))
 }
 
-cal_FractalDimension <-
-  function(neuron) {
-    tmpD <- neuron$d[,c("X","Y","Z")]
-    library(VoxR)
-    return(VoxR::box_counting(data = tmpD, store_fit = FALSE, min_vox_size = 10))
-  }
+# cal_FractalDimension <-
+#   function(neuron) {
+#     tmpD <- neuron$d[,c("X","Y","Z")]
+#     library(VoxR)
+#     return(VoxR::box_counting(data = tmpD, store_fit = FALSE, min_vox_size = 10))
+#   }
 
 # get index of segments starting with index_node
 get_subtree_segID <-
