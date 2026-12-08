@@ -324,7 +324,7 @@ calculate <-
 
 
       # basal dendrite ----
-      basal.Length = basal_length ,
+      basal.Length = basal_length,
       basal.NumOfNeurites = basal_numOfNeurites,
       basal.NumOfSegments = basal_numOfSegments,
       basal.NumOfBranchPoints = basal_branchpoints,
@@ -339,7 +339,7 @@ calculate <-
       basal.Density = basal_density,
 
       # apical dendrite ----
-      apical.Length = apical_length ,
+      apical.Length = apical_length,
       apical.NumOfNeurites = apical_numOfNeurites,
       apical.NumOfSegments = apical_numOfSegments,
       apical.NumOfBranchPoints = apical_branchpoints,
